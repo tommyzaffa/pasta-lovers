@@ -97,6 +97,7 @@ window.PL_I18N.en = {
   'footer.refund': 'Refund Policy',
   'footer.shipping': 'Shipping Policy',
   'footer.backTop': 'Back to top',
+  'footer.credit': 'Site created and developed by Thomas Zaffalon',
 
   'menuPage.kicker': 'Pasta Lovers',
   'menuPage.title': 'Dinner Menu',

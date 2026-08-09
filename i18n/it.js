@@ -97,6 +97,7 @@ window.PL_I18N.it = {
   'footer.refund': 'Politica di rimborso',
   'footer.shipping': 'Politica di spedizione',
   'footer.backTop': 'Torna su',
+  'footer.credit': 'Sito creato e sviluppato da Thomas Zaffalon',
 
   'menuPage.kicker': 'Pasta Lovers',
   'menuPage.title': 'Menù della cena',

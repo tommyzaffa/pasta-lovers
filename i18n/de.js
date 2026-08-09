@@ -97,6 +97,7 @@ window.PL_I18N.de = {
   'footer.refund': 'Rückerstattungsrichtlinie',
   'footer.shipping': 'Versandrichtlinie',
   'footer.backTop': 'Nach oben',
+  'footer.credit': 'Website erstellt und entwickelt von Thomas Zaffalon',
 
   'menuPage.kicker': 'Pasta Lovers',
   'menuPage.title': 'Abendkarte',

@@ -97,6 +97,7 @@ window.PL_I18N.fr = {
   'footer.refund': 'Politique de remboursement',
   'footer.shipping': 'Politique d’expédition',
   'footer.backTop': 'Haut de page',
+  'footer.credit': 'Site créé et développé par Thomas Zaffalon',
 
   'menuPage.kicker': 'Pasta Lovers',
   'menuPage.title': 'Carte du soir',

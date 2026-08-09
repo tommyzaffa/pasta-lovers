@@ -169,6 +169,7 @@ h1, h2, h3 {
   font-weight: 600;
   font-size: .95rem;
   letter-spacing: -.01em;
+  white-space: nowrap;
   overflow: hidden;
   isolation: isolate;
   transition: transform .45s var(--ease), box-shadow .45s var(--ease);
@@ -306,7 +307,7 @@ h1, h2, h3 {
 }
 .nav__link:hover::after, .nav__link[aria-current="page"]::after { transform: scaleX(1); transform-origin: left; }
 
-.header__actions { display: flex; align-items: center; gap: .6rem; }
+.header__actions { flex: none; display: flex; align-items: center; gap: .6rem; }
 
 /* Language switcher */
 .lang { position: relative; }
@@ -397,6 +398,7 @@ body.is-menu-open .drawer__link:nth-child(3) { transition-delay: .3s; }
 body.is-menu-open .drawer__link:nth-child(4) { transition-delay: .36s; }
 body.is-menu-open .drawer__link:nth-child(5) { transition-delay: .42s; }
 body.is-menu-open .drawer__link:nth-child(6) { transition-delay: .48s; }
+.drawer__cta { align-self: flex-start; justify-content: center; }
 .drawer__foot { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; color: rgba(253, 244, 231, .6); font-size: .9rem; }
 .drawer__foot a:hover { color: var(--orange); }
 
@@ -569,6 +571,9 @@ body.is-menu-open .drawer__link:nth-child(6) { transition-delay: .48s; }
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding-inline: var(--gutter);
+  /* Without this the snap engine aligns cards to the raw scrollport edge and
+     eats the gutter, leaving the first card half off-screen on load. */
+  scroll-padding-inline: var(--gutter);
   margin-inline: calc(var(--gutter) * -1);
   padding-bottom: 1.4rem;
   scrollbar-width: none;
@@ -790,9 +795,10 @@ body.is-menu-open .drawer__link:nth-child(6) { transition-delay: .48s; }
   margin-top: clamp(2.5rem, 5vw, 4rem);
   padding-top: 1.5rem;
   border-top: 1px solid rgba(253, 244, 231, .14);
-  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.5rem; justify-content: space-between;
   font-size: .85rem;
 }
+.footer__credit { color: rgba(253, 244, 231, .45); }
 
 /* ==========================================================================
    Menu page
@@ -982,6 +988,18 @@ body.is-menu-open .drawer__link:nth-child(6) { transition-delay: .48s; }
   .story__media .figure:first-child { margin-top: 0; }
   .mitem--photo { grid-template-columns: 108px 1fr; }
   .badge-round { display: none; }
+
+  /* The header cannot fit brand + language + CTA + burger at this width, so
+     the order button moves into the drawer, next to the nav links. */
+  .header__actions .btn { display: none; }
+  .drawer__cta { align-self: stretch; }
+
+  /* The hero already ends with two CTAs; the scroll cue only collides with
+     them on short screens and says nothing a phone user needs. */
+  .hero { padding-bottom: 2.5rem; }
+  .hero__scroll { display: none; }
+  .hero__cta { flex-direction: column; align-items: stretch; width: 100%; }
+  .hero__cta .btn { justify-content: center; }
 }
 
 /* ==========================================================================

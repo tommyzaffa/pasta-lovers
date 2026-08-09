@@ -746,7 +746,9 @@
 
         var card = doc.createElement('article');
         card.className = 'card';
-        card.setAttribute('data-reveal', 'zoom');
+        // Fade only: any transform on a scroll-snap target shifts its snap
+        // position, which would scroll the rail off its first card on load.
+        card.setAttribute('data-reveal', 'fade');
         card.style.setProperty('--d', (i * 70) + 'ms');
 
         var media = doc.createElement('div');
