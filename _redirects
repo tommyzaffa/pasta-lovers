@@ -15,3 +15,19 @@
 /blank-2            /                                                   301
 /blank-3            /                                                   301
 /blank-4            /                                                   301
+
+# --- Square migration ------------------------------------------------------
+# Ordering moved from Wix to Square on the free plan, which cannot serve a
+# custom domain. Rather than rewrite the ~27 "Order now" buttons across the 11
+# pages, order.pastalovers.com.au stays the public address and is redirected
+# here: the buttons, Google's index, flyers and social links all keep working,
+# and a future change of ordering provider is a one-line edit.
+#
+# These rules only match requests that actually reach Netlify, so they stay
+# inert until the order CNAME is moved off Wix. Remaining steps:
+#   1. point the order CNAME at jade-lokum-7431ca.netlify.app (Wix DNS panel)
+#   2. add order.pastalovers.com.au as a domain alias in Netlify, wait for TLS
+# Full procedure and rollback: memory/square-migration.md
+
+https://order.pastalovers.com.au/*  https://pasta-lovers-order.square.site/  301!
+http://order.pastalovers.com.au/*   https://pasta-lovers-order.square.site/  301!
