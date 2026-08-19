@@ -24,7 +24,7 @@ window.PL_MENU = {
       },
       items: [
         {
-          id: 'bruschetta-pomodoro', price: '10', img: 'assets/img/bruschetta.jpg',
+          id: 'bruschetta-pomodoro', price: '10', img: 'assets/img/bruschetta-pomodoro.jpg',
           name: { en: 'Bruschetta al Pomodoro', it: 'Bruschetta al Pomodoro', de: 'Bruschetta al Pomodoro', fr: 'Bruschetta al Pomodoro' },
           desc: {
             en: 'Toasted bread topped with fresh tomato, fragrant basil, and a drizzle of extra virgin olive oil.',
@@ -34,7 +34,7 @@ window.PL_MENU = {
           }
         },
         {
-          id: 'bruschetta-stracciatella', price: '15', img: 'assets/img/bruschetta.jpg',
+          id: 'bruschetta-stracciatella', price: '15', img: 'assets/img/bruschetta-stracciatella.jpg',
           name: { en: 'Bruschetta with Stracciatella & Anchovies', it: 'Bruschetta con Stracciatella e Acciughe', de: 'Bruschetta mit Stracciatella & Sardellen', fr: 'Bruschetta Stracciatella & Anchois' },
           desc: {
             en: 'Creamy stracciatella and anchovies on crunchy bread.',
