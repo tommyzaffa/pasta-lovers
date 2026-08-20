@@ -1,6 +1,22 @@
 # Old Wix URLs -> new site. Read by Cloudflare Pages and Netlify.
 # GitHub Pages ignores this file.
 
+# --- Square migration ------------------------------------------------------
+# Ordering moved from Wix to Square on the free plan, which cannot serve a
+# custom domain. Rather than rewrite the ~27 "Order now" buttons across the 11
+# pages, order.pastalovers.com.au stays the public address and is redirected
+# here: the buttons, Google's index, flyers and social links all keep working,
+# and a future change of ordering provider is a one-line edit.
+#
+# These MUST stay above the path-only rules below. Netlify applies the first
+# match, and a bare path matches every hostname it serves — so with
+# "/online-ordering" first, order.pastalovers.com.au/online-ordering redirects
+# to itself forever.
+# Full procedure and rollback: memory/square-migration.md
+
+https://order.pastalovers.com.au/*  https://pasta-lovers-order.square.site/  301!
+http://order.pastalovers.com.au/*   https://pasta-lovers-order.square.site/  301!
+
 /online-ordering    https://order.pastalovers.com.au/online-ordering    301
 /menu               /menu.html                                          301
 /blog               /blog.html                                          301
@@ -15,19 +31,3 @@
 /blank-2            /                                                   301
 /blank-3            /                                                   301
 /blank-4            /                                                   301
-
-# --- Square migration ------------------------------------------------------
-# Ordering moved from Wix to Square on the free plan, which cannot serve a
-# custom domain. Rather than rewrite the ~27 "Order now" buttons across the 11
-# pages, order.pastalovers.com.au stays the public address and is redirected
-# here: the buttons, Google's index, flyers and social links all keep working,
-# and a future change of ordering provider is a one-line edit.
-#
-# These rules only match requests that actually reach Netlify, so they stay
-# inert until the order CNAME is moved off Wix. Remaining steps:
-#   1. point the order CNAME at jade-lokum-7431ca.netlify.app (Wix DNS panel)
-#   2. add order.pastalovers.com.au as a domain alias in Netlify, wait for TLS
-# Full procedure and rollback: memory/square-migration.md
-
-https://order.pastalovers.com.au/*  https://pasta-lovers-order.square.site/  301!
-http://order.pastalovers.com.au/*   https://pasta-lovers-order.square.site/  301!
