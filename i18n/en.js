@@ -133,6 +133,14 @@ window.PL_I18N.en = {
   'legal.refund.title': 'Refund Policy',
   'legal.shipping.title': 'Shipping Policy',
 
+  'moving.kicker': 'News',
+  'moving.title': 'Pasta Lovers is moving',
+  'moving.body1': 'Our Currumbin Waters pop-up has now closed, and online ordering is paused while we get our new restaurant ready.',
+  'moving.body2': 'Thank you to everyone who came by for fresh pasta and supported us in Currumbin. We can’t wait to welcome you back!',
+  'moving.cta': 'Follow us on Instagram for reopening updates',
+  'moving.bar': 'Online ordering is paused',
+  'moving.more': 'Read more',
+
   'a11y.skip': 'Skip to content',
   'a11y.logo': 'Pasta Lovers — home'
 };

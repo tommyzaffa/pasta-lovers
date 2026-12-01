@@ -14,8 +14,15 @@
 # to itself forever.
 # Full procedure and rollback: memory/square-migration.md
 
-https://order.pastalovers.com.au/*  https://pasta-lovers-order.square.site/  301!
-http://order.pastalovers.com.au/*   https://pasta-lovers-order.square.site/  301!
+# PAUSED (Dec 2026): the Currumbin pop-up closed and ordering is on hold
+# until the new restaurant opens, so order.* lands on the notice on the home
+# page instead of Square. 302, not 301: browsers cache a 301 for good, and
+# these links must go back to Square on reopening. To resume ordering, swap
+# the two live lines below for the commented Square ones.
+# https://order.pastalovers.com.au/*  https://pasta-lovers-order.square.site/  301!
+# http://order.pastalovers.com.au/*   https://pasta-lovers-order.square.site/  301!
+https://order.pastalovers.com.au/*  https://pastalovers.com.au/  302!
+http://order.pastalovers.com.au/*   https://pastalovers.com.au/  302!
 
 /online-ordering    https://order.pastalovers.com.au/online-ordering    301
 /menu               /menu.html                                          301

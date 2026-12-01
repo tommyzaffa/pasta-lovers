@@ -42,6 +42,11 @@
 
 <!-- ============================= HEADER ============================= -->
 <header class="header">
+  <a class="topbar" href="#moving">
+    <strong data-i18n="moving.title">Pasta Lovers is moving</strong>
+    <span class="topbar__text" data-i18n="moving.bar">Online ordering is paused</span>
+    <span class="topbar__more"><span data-i18n="moving.more">Read more</span> <span aria-hidden="true">→</span></span>
+  </a>
   <div class="header__inner">
     <a class="brand" href="index.html" data-i18n-attr="aria-label:a11y.logo">
       <img src="assets/img/logo-wide-dark.png" alt="Pasta Lovers" width="176" height="52">
@@ -53,7 +58,7 @@
         <li><a class="nav__link" href="menu.html" data-i18n="nav.menu">Menu</a></li>
         <li><a class="nav__link" href="#story" data-i18n="nav.story">Our story</a></li>
         <li><a class="nav__link" href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
-        <li><a class="nav__link" href="#visit" data-i18n="nav.visit">Visit us</a></li>
+        <li><a class="nav__link" href="#moving" data-i18n="nav.visit">Visit us</a></li>
         <li><a class="nav__link" href="blog.html" data-i18n="nav.blog">Blog</a></li>
       </ul>
     </nav>
@@ -66,10 +71,6 @@
         </button>
         <div class="lang__menu" role="listbox"></div>
       </div>
-
-      <a class="btn btn--accent btn--sm" href="https://order.pastalovers.com.au/online-ordering" target="_blank" rel="noopener" data-magnetic="0.18">
-        <span data-i18n="nav.order">Order now</span>
-      </a>
 
       <button class="burger" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
         <span></span><span></span><span></span>
@@ -85,13 +86,9 @@
     <a class="drawer__link" href="menu.html" data-i18n="nav.menu">Menu</a>
     <a class="drawer__link" href="#story" data-i18n="nav.story">Our story</a>
     <a class="drawer__link" href="#gallery" data-i18n="nav.gallery">Gallery</a>
-    <a class="drawer__link" href="#visit" data-i18n="nav.visit">Visit us</a>
+    <a class="drawer__link" href="#moving" data-i18n="nav.visit">Visit us</a>
     <a class="drawer__link" href="blog.html" data-i18n="nav.blog">Blog</a>
   </nav>
-  <a class="btn btn--accent btn--lg drawer__cta" href="https://order.pastalovers.com.au/online-ordering" target="_blank" rel="noopener">
-    <span data-i18n="nav.order">Order now</span>
-    <span class="btn-i" aria-hidden="true">→</span>
-  </a>
   <div class="drawer__foot">
     <a href="tel:+61499889659">0499 889 659</a>
     <a href="mailto:pastalovers.au@gmail.com">pastalovers.au@gmail.com</a>
@@ -116,10 +113,6 @@
       <div class="hero__row" data-reveal="fade" data-reveal-delay="500">
         <p class="hero__tag" data-i18n="hero.tag">Where passion for pasta comes to life</p>
         <div class="hero__cta">
-          <a class="btn btn--accent btn--lg" href="https://order.pastalovers.com.au/online-ordering" target="_blank" rel="noopener" data-magnetic="0.2">
-            <span data-i18n="hero.cta">Order now</span>
-            <span class="btn-i" aria-hidden="true">→</span>
-          </a>
           <a class="btn btn--ghost btn--lg" href="menu.html">
             <span data-i18n="hero.cta2">See the menu</span>
           </a>
@@ -131,6 +124,30 @@
       <span data-i18n="hero.scroll">Scroll</span>
       <i aria-hidden="true"></i>
     </a>
+  </section>
+
+  <!-- ============================= MOVING ============================= -->
+  <!-- Currumbin Waters pop-up closed (Dec 2026); ordering paused until the
+       new restaurant opens. The notice bar in every header links here. -->
+  <section class="section moving" id="moving">
+    <div class="wrap">
+      <div class="moving__grid">
+        <div class="stack">
+          <p class="kicker" data-reveal="fade" data-i18n="moving.kicker">News</p>
+          <h2 class="d2" data-reveal data-i18n="moving.title" data-i18n-split>Pasta Lovers is moving</h2>
+        </div>
+        <div class="stack">
+          <p class="lead" data-reveal data-reveal-delay="100" data-i18n="moving.body1">Our Currumbin Waters pop-up has now closed, and online ordering is paused while we get our new restaurant ready.</p>
+          <p data-reveal data-reveal-delay="160" data-i18n="moving.body2">Thank you to everyone who came by for fresh pasta and supported us in Currumbin. We can’t wait to welcome you back!</p>
+          <div data-reveal data-reveal-delay="220">
+            <a class="btn btn--lg" href="https://www.instagram.com/pastalovers_goldcoast" target="_blank" rel="noopener" data-magnetic="0.2">
+              <span data-i18n="moving.cta">Follow us on Instagram for reopening updates</span>
+              <span class="btn-i" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- ============================= MARQUEE ============================= -->
@@ -154,12 +171,6 @@
           <p class="kicker" data-reveal="fade" data-i18n="intro.kicker">Welcome</p>
           <h2 class="d2" data-reveal data-i18n="intro.title" data-i18n-split>Savour the flavour of homemade pasta, crafted with love</h2>
           <p class="lead" data-reveal data-reveal-delay="120" data-i18n="intro.body">At Pasta Lovers, we create fresh and flavourful pasta dishes.</p>
-          <div data-reveal data-reveal-delay="200">
-            <a class="btn" href="https://order.pastalovers.com.au/online-ordering" target="_blank" rel="noopener" data-magnetic="0.2">
-              <span data-i18n="intro.cta">Order now</span>
-              <span class="btn-i" aria-hidden="true">→</span>
-            </a>
-          </div>
         </div>
 
         <div class="intro__media" data-reveal="clip">
@@ -231,43 +242,6 @@
     </div>
   </section>
 
-  <!-- ============================= ORDER ============================= -->
-  <section class="section" id="order">
-    <div class="wrap">
-      <div class="order__grid">
-        <div class="stack">
-          <p class="kicker" data-reveal="fade" data-i18n="order.kicker">Order online</p>
-          <h2 class="d2" data-reveal data-i18n="order.title" data-i18n-split>Pickup or dine-in</h2>
-          <p class="lead" data-reveal data-reveal-delay="100" data-i18n="order.body">You can order online.</p>
-          <div data-reveal data-reveal-delay="160">
-            <a class="btn btn--accent btn--lg" href="https://order.pastalovers.com.au/online-ordering" target="_blank" rel="noopener" data-magnetic="0.2">
-              <span data-i18n="order.cta">Start your order</span>
-              <span class="btn-i" aria-hidden="true">→</span>
-            </a>
-            <p class="muted" style="margin-top:.9rem; font-size:.85rem;" data-i18n="order.note">Orders are handled on our official ordering platform.</p>
-          </div>
-        </div>
-
-        <div class="steps" data-stagger="110">
-          <article class="step" data-reveal="right">
-            <span class="step__n">01</span>
-            <div>
-              <h3 data-i18n="order.pickup">Pickup</h3>
-              <p data-i18n="order.pickupDesc">Ready for you at 42 Currumbin Creek Road.</p>
-            </div>
-          </article>
-          <article class="step" data-reveal="right">
-            <span class="step__n">02</span>
-            <div>
-              <h3 data-i18n="order.dinein">Dine-in</h3>
-              <p data-i18n="order.dineinDesc">Come and sit with us.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ============================= GALLERY ============================= -->
   <section class="section gallery" id="gallery">
     <div class="wrap">
@@ -297,48 +271,6 @@
         <button class="tile" type="button" data-reveal="zoom"><img src="assets/img/chef.jpg" alt="Chef finishing a dish in the kitchen" loading="lazy" decoding="async"></button>
         <button class="tile" type="button" data-reveal="zoom"><img src="assets/img/table-spread.jpg" alt="A full table of Pasta Lovers dishes" loading="lazy" decoding="async"></button>
         <button class="tile" type="button" data-reveal="zoom"><img src="assets/img/pastas.jpg" alt="Six pasta bowls on a red gingham tablecloth" loading="lazy" decoding="async"></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================= VISIT ============================= -->
-  <section class="section" id="visit">
-    <div class="wrap">
-      <div class="visit__grid">
-        <div class="stack">
-          <p class="kicker" data-reveal="fade" data-i18n="visit.kicker">Location</p>
-          <h2 class="d2" data-reveal data-i18n="visit.title" data-i18n-split>Come and find us</h2>
-
-          <dl class="infolist" data-reveal data-reveal-delay="120">
-            <div>
-              <dt data-i18n="visit.addressLabel">Address</dt>
-              <dd>4/42 Currumbin Creek Road, Currumbin Waters QLD 4223</dd>
-            </div>
-            <div>
-              <dt data-i18n="visit.phoneLabel">Phone</dt>
-              <dd><a href="tel:+61499889659">0499 889 659</a></dd>
-            </div>
-            <div>
-              <dt data-i18n="visit.emailLabel">Email</dt>
-              <dd><a href="mailto:pastalovers.au@gmail.com">pastalovers.au@gmail.com</a></dd>
-            </div>
-            <div>
-              <dt data-i18n="visit.hoursLabel">Service</dt>
-              <dd data-i18n="visit.hoursValue">Dinner — pickup from 5:00 pm</dd>
-            </div>
-          </dl>
-
-          <div data-reveal data-reveal-delay="180">
-            <a class="btn btn--ghost" href="https://maps.google.com/?q=4/42+Currumbin+Creek+Road+Currumbin+Waters+QLD+4223" target="_blank" rel="noopener">
-              <span data-i18n="visit.directions">Get directions</span>
-              <span class="btn-i" aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-
-        <figure class="figure figure--wide" data-reveal="clip">
-          <img src="assets/img/owner.jpg" alt="Inside Pasta Lovers in Currumbin Waters" loading="lazy" decoding="async" data-parallax="0.08">
-        </figure>
       </div>
     </div>
   </section>
@@ -387,7 +319,7 @@
           <li><a href="menu.html" data-i18n="nav.menu">Menu</a></li>
           <li><a href="#story" data-i18n="nav.story">Our story</a></li>
           <li><a href="blog.html" data-i18n="nav.blog">Blog</a></li>
-          <li><a href="#visit" data-i18n="nav.visit">Visit us</a></li>
+          <li><a href="#moving" data-i18n="nav.visit">Visit us</a></li>
         </ul>
       </div>
 

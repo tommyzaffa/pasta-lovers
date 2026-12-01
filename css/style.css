@@ -68,7 +68,9 @@
   --dur: .8s;
 
   --header-h: 78px;
+  --topbar-h: 0px;   /* height of the .topbar above the header, when present */
 }
+:root:has(.topbar) { --topbar-h: 2.3rem; }
 
 /* ---------- Reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -256,8 +258,7 @@ h1, h2, h3 {
    ========================================================================== */
 .header {
   position: fixed; inset: 0 0 auto; z-index: 120;
-  height: var(--header-h);
-  display: flex; align-items: center;
+  display: flex; flex-direction: column;
   transition: transform .55s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease);
 }
 .header::before {
@@ -285,6 +286,7 @@ h1, h2, h3 {
 .header:not(.is-stuck) .lang__btn .lang__code { color: rgba(253, 244, 231, .6); }
 
 .header__inner {
+  height: var(--header-h);
   width: 100%; max-width: var(--maxw); margin-inline: auto;
   padding-inline: var(--gutter);
   display: flex; align-items: center; gap: clamp(1rem, 3vw, 2.5rem);
@@ -375,7 +377,7 @@ body.is-menu-open .burger span:nth-child(3) { transform: translate(-50%, -5px) r
   position: fixed; inset: 0; z-index: 110;
   background: var(--ink);
   color: var(--cream);
-  padding: calc(var(--header-h) + 2rem) var(--gutter) 2rem;
+  padding: calc(var(--header-h) + var(--topbar-h) + 2rem) var(--gutter) 2rem;
   display: flex; flex-direction: column; justify-content: center; gap: 2rem;
   clip-path: inset(0 0 100% 0);
   transition: clip-path .75s var(--ease);
@@ -402,6 +404,23 @@ body.is-menu-open .drawer__link:nth-child(6) { transition-delay: .48s; }
 .drawer__foot { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; color: rgba(253, 244, 231, .6); font-size: .9rem; }
 .drawer__foot a:hover { color: var(--orange); }
 
+/* Top bar: one line on top of the header, on every page. It rides with
+   the header (hides and comes back with it) and links to #moving on home. */
+.topbar {
+  flex: none;
+  height: 2.3rem;   /* keep in sync with --topbar-h */
+  display: flex; align-items: center; justify-content: center; gap: .7em;
+  padding-inline: var(--gutter);
+  background: var(--orange); color: var(--ink);
+  font-size: .82rem; line-height: 1;
+  white-space: nowrap; overflow: hidden;
+}
+.topbar strong { font-family: var(--font-display); font-weight: 800; letter-spacing: -.01em; }
+.topbar__text { color: rgba(18, 24, 38, .72); }
+.topbar__text::before { content: '·'; margin-right: .7em; color: var(--ink); }
+.topbar__more { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.topbar:hover .topbar__more { text-decoration-color: var(--red); }
+
 /* Scroll progress */
 .progress {
   position: fixed; top: 0; left: 0; z-index: 130;
@@ -418,7 +437,7 @@ body.is-menu-open .drawer__link:nth-child(6) { transition-delay: .48s; }
   position: relative;
   min-height: 100svh;
   display: flex; flex-direction: column; justify-content: flex-end;
-  padding-block: calc(var(--header-h) + 2rem) clamp(4.5rem, 8vw, 7rem);
+  padding-block: calc(var(--header-h) + var(--topbar-h) + 2rem) clamp(4.5rem, 8vw, 7rem);
   overflow: hidden;
   color: var(--cream);
   isolation: isolate;
@@ -651,6 +670,20 @@ body.is-menu-open .drawer__link:nth-child(6) { transition-delay: .48s; }
 .story__stat dd { margin: .35rem 0 0; font-family: var(--font-display); font-weight: 800; font-size: 1.12rem; letter-spacing: -.02em; }
 
 /* ==========================================================================
+   Moving (Currumbin pop-up closed, new restaurant on the way)
+   ========================================================================== */
+.moving { background: var(--red); color: #fff; }
+.moving .kicker { color: rgba(255, 255, 255, .8); }
+.moving .lead { color: #fff; max-width: 34ch; }
+.moving p { color: rgba(255, 255, 255, .85); max-width: 46ch; }
+.moving__grid { display: grid; gap: clamp(1.8rem, 4vw, 4rem); grid-template-columns: 1fr; align-items: end; }
+@media (min-width: 900px) { .moving__grid { grid-template-columns: 1.1fr .9fr; } }
+/* The label is long, so this button may wrap instead of overflowing. */
+.moving .btn { --bg: var(--cream); --fg: var(--ink); white-space: normal; text-align: left; margin-top: .9rem; }
+.moving .btn::before { background: var(--ink); }
+.moving .btn:hover { --fg: var(--cream); box-shadow: 0 14px 34px -14px rgba(18, 24, 38, .7); }
+
+/* ==========================================================================
    Order
    ========================================================================== */
 .order__grid {
@@ -805,7 +838,7 @@ body.is-menu-open .drawer__link:nth-child(6) { transition-delay: .48s; }
    ========================================================================== */
 .pagehead {
   position: relative;
-  padding-block: calc(var(--header-h) + clamp(3rem, 7vw, 6rem)) clamp(2.5rem, 5vw, 4rem);
+  padding-block: calc(var(--header-h) + var(--topbar-h) + clamp(3rem, 7vw, 6rem)) clamp(2.5rem, 5vw, 4rem);
   background: var(--ink); color: var(--cream);
   overflow: hidden;
 }
@@ -821,7 +854,7 @@ body.is-menu-open .drawer__link:nth-child(6) { transition-delay: .48s; }
 .pagehead .wrap { position: relative; z-index: 1; }
 
 .menunav {
-  position: sticky; top: var(--header-h); z-index: 60;
+  position: sticky; top: calc(var(--header-h) + var(--topbar-h)); z-index: 60;
   background: rgba(253, 244, 231, .9);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -993,6 +1026,8 @@ body.is-menu-open .drawer__link:nth-child(6) { transition-delay: .48s; }
      the order button moves into the drawer, next to the nav links. */
   .header__actions .btn { display: none; }
   .drawer__cta { align-self: stretch; }
+  .topbar__text { display: none; }
+  .moving .btn { width: 100%; justify-content: space-between; padding: 1.05em 1.4em; border-radius: 18px; font-size: .95rem; }
 
   /* The hero already ends with two CTAs; the scroll cue only collides with
      them on short screens and says nothing a phone user needs. */
