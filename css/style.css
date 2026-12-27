@@ -673,9 +673,9 @@ body.is-menu-open .drawer__link:nth-child(6) { transition-delay: .48s; }
    Moving (Currumbin pop-up closed, new restaurant on the way)
    ========================================================================== */
 .moving { background: var(--red); color: #fff; }
-.moving .kicker { color: rgba(255, 255, 255, .8); }
+.moving .kicker { color: #fff; }
 .moving .lead { color: #fff; max-width: 34ch; }
-.moving p { color: rgba(255, 255, 255, .85); max-width: 46ch; }
+.moving p { color: #fff; max-width: 46ch; }   /* white on red is 4.6:1; any translucency drops it below AA */
 .moving__grid { display: grid; gap: clamp(1.8rem, 4vw, 4rem); grid-template-columns: 1fr; align-items: end; }
 @media (min-width: 900px) { .moving__grid { grid-template-columns: 1.1fr .9fr; } }
 /* The label is long, so this button may wrap instead of overflowing. */
@@ -786,10 +786,10 @@ body.is-menu-open .drawer__link:nth-child(6) { transition-delay: .48s; }
    Newsletter
    ========================================================================== */
 .news { background: var(--red); color: #fff; }
-.news .kicker { color: rgba(255, 255, 255, .8); }
+.news .kicker { color: #fff; }
 .news__grid { display: grid; gap: clamp(1.8rem, 4vw, 4rem); grid-template-columns: 1fr; align-items: center; }
 @media (min-width: 880px) { .news__grid { grid-template-columns: 1fr 1fr; } }
-.news p { color: rgba(255, 255, 255, .82); }
+.news p { color: #fff; }
 .field {
   display: flex; align-items: center; gap: .5rem;
   background: rgba(255, 255, 255, .12);
